@@ -1,0 +1,135 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="1200">
+      <stop offset="0%" stop-color="#F7F4FF"/>
+      <stop offset="100%" stop-color="#EDE7FF"/>
+    </linearGradient>
+    <linearGradient id="phoneBody" x1="130" y1="430" x2="1060" y2="930">
+      <stop offset="0%" stop-color="#3F3C5C"/>
+      <stop offset="100%" stop-color="#221F3D"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="180" y1="470" x2="1010" y2="890">
+      <stop offset="0%" stop-color="#F1ECFF"/>
+      <stop offset="100%" stop-color="#DCD2FF"/>
+    </linearGradient>
+    <linearGradient id="road" x1="250" y1="620" x2="900" y2="820">
+      <stop offset="0%" stop-color="#8E94A8"/>
+      <stop offset="100%" stop-color="#6B718A"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BC8DFF"/>
+      <stop offset="100%" stop-color="#8C66E0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+
+  <text x="600" y="150" text-anchor="middle" fill="#6A3DD0" font-size="120" font-family="Arial, sans-serif" font-weight="700">11,406</text>
+  <text x="600" y="250" text-anchor="middle" fill="#1F2440" font-size="96" font-family="Arial, sans-serif" font-weight="700">7'D(</text>
+
+  <ellipse cx="600" cy="730" rx="470" ry="70" fill="#B9A7EF" opacity="0.35" filter="url(#soft)"/>
+
+  <g transform="skewX(-18)">
+    <rect x="250" y="500" rx="60" ry="60" width="820" height="420" fill="url(#phoneBody)"/>
+    <rect x="290" y="535" rx="36" ry="36" width="740" height="350" fill="url(#screen)"/>
+  </g>
+
+  <g transform="translate(0,12)">
+    <path d="M250 700 L420 620 L900 620 L730 700 Z" fill="url(#road)" opacity="0.95"/>
+    <path d="M320 760 L490 680 L820 680 L650 760 Z" fill="url(#road)" opacity="0.95"/>
+    <path d="M395 820 L560 745 L745 745 L585 820 Z" fill="url(#road)" opacity="0.95"/>
+
+    <path d="M350 694 L388 676" stroke="#EAF0FF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M425 664 L463 646" stroke="#EAF0FF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M500 634 L538 616" stroke="#EAF0FF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M590 634 L628 616" stroke="#EAF0FF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M665 664 L703 646" stroke="#EAF0FF" stroke-width="7" stroke-linecap="round"/>
+    <path d="M740 694 L778 676" stroke="#EAF0FF" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <g transform="translate(230,560)">
+      <rect x="0" y="80" width="170" height="120" rx="10" fill="#EFF2FF" stroke="#B8BFE2"/>
+      <polygon points="0,80 85,35 255,35 170,80" fill="url(#roof)"/>
+      <rect x="67" y="132" width="36" height="68" fill="#8BA0D8"/>
+      <rect x="22" y="108" width="24" height="24" fill="#C7D3F5"/>
+      <rect x="122" y="108" width="24" height="24" fill="#C7D3F5"/>
+      <rect x="74" y="42" width="22" height="22" rx="4" fill="#41D8CA"/>
+      <rect x="81" y="47" width="8" height="12" fill="#F5FFFD"/>
+      <rect x="78" y="50" width="14" height="6" fill="#F5FFFD"/>
+    </g>
+
+    <g transform="translate(760,540)">
+      <rect x="0" y="85" width="170" height="115" rx="10" fill="#EFF2FF" stroke="#B8BFE2"/>
+      <polygon points="0,85 85,40 255,40 170,85" fill="url(#roof)"/>
+      <rect x="65" y="132" width="40" height="68" fill="#8BA0D8"/>
+      <rect x="20" y="108" width="24" height="24" fill="#C7D3F5"/>
+      <rect x="125" y="108" width="24" height="24" fill="#C7D3F5"/>
+      <rect x="74" y="48" width="22" height="22" rx="4" fill="#41D8CA"/>
+      <rect x="81" y="53" width="8" height="12" fill="#F5FFFD"/>
+      <rect x="78" y="56" width="14" height="6" fill="#F5FFFD"/>
+    </g>
+
+    <g transform="translate(500,520)">
+      <rect x="0" y="95" width="160" height="110" rx="10" fill="#F4F6FF" stroke="#B8BFE2"/>
+      <polygon points="0,95 80,52 240,52 160,95" fill="url(#roof)"/>
+      <rect x="62" y="138" width="34" height="67" fill="#8BA0D8"/>
+      <rect x="21" y="114" width="22" height="22" fill="#C7D3F5"/>
+      <rect x="118" y="114" width="22" height="22" fill="#C7D3F5"/>
+      <rect x="69" y="59" width="22" height="22" rx="4" fill="#41D8CA"/>
+      <rect x="76" y="64" width="8" height="12" fill="#F5FFFD"/>
+      <rect x="73" y="67" width="14" height="6" fill="#F5FFFD"/>
+    </g>
+  </g>
+
+  <g>
+    <rect x="475" y="710" width="68" height="26" rx="6" fill="#FFFFFF" stroke="#B7C4EA"/>
+    <rect x="543" y="702" width="24" height="34" rx="4" fill="#A6B8E8"/>
+    <circle cx="490" cy="742" r="9" fill="#4A4F67"/>
+    <circle cx="548" cy="742" r="9" fill="#4A4F67"/>
+
+    <rect x="680" y="660" width="68" height="26" rx="6" fill="#FFFFFF" stroke="#B7C4EA"/>
+    <rect x="748" y="652" width="24" height="34" rx="4" fill="#A6B8E8"/>
+    <circle cx="695" cy="692" r="9" fill="#4A4F67"/>
+    <circle cx="753" cy="692" r="9" fill="#4A4F67"/>
+  </g>
+
+  <g>
+    <g transform="translate(420,820)">
+      <circle cx="0" cy="0" r="11" fill="#F2D1B2"/>
+      <rect x="-8" y="11" width="16" height="28" rx="7" fill="#4FB7C4"/>
+      <rect x="-18" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+      <rect x="6" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+    </g>
+    <g transform="translate(450,832)">
+      <circle cx="0" cy="0" r="11" fill="#F2D1B2"/>
+      <rect x="-8" y="11" width="16" height="28" rx="7" fill="#A16BE4"/>
+      <rect x="-18" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+      <rect x="6" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+    </g>
+    <g transform="translate(760,808)">
+      <circle cx="0" cy="0" r="11" fill="#F2D1B2"/>
+      <rect x="-8" y="11" width="16" height="28" rx="7" fill="#4FB7C4"/>
+      <rect x="-18" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+      <rect x="6" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+    </g>
+    <g transform="translate(790,820)">
+      <circle cx="0" cy="0" r="11" fill="#F2D1B2"/>
+      <rect x="-8" y="11" width="16" height="28" rx="7" fill="#A16BE4"/>
+      <rect x="-18" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+      <rect x="6" y="39" width="12" height="24" rx="5" fill="#2F3552"/>
+    </g>
+    <g transform="translate(600,840)">
+      <circle cx="0" cy="0" r="12" fill="#F2D1B2"/>
+      <rect x="-10" y="12" width="20" height="32" rx="8" fill="#6F7CE0"/>
+      <rect x="-20" y="43" width="13" height="24" rx="5" fill="#2F3552"/>
+      <rect x="7" y="43" width="13" height="24" rx="5" fill="#2F3552"/>
+    </g>
+  </g>
+
+  <text x="600" y="1060" text-anchor="middle" fill="#1F2440" font-size="72" font-family="Arial, sans-serif" font-weight="700">*9DJEC... E3*B(DC</text>
+  <text x="600" y="1110" text-anchor="middle" fill="#2B7D86" font-size="48" font-family="Arial, sans-serif">-EQD 'D*7(JB 'D"F</text>
+</svg>
