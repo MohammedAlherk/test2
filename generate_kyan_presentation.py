@@ -19,17 +19,21 @@ from pptx.util import Inches, Pt
 OUT_DIR = Path("outputs")
 OUT_FILE = OUT_DIR / "kyan_school_platform_presentation_ar.pptx"
 
-PRIMARY = "1C416E"
-DEEP = "061528"
-DEEP_2 = "0B2440"
-ACCENT = "49C8FF"
-ACCENT_2 = "76E3FF"
-WHITE = "FFFFFF"
-MUTED = "B8D7F4"
-GREEN = "33D19E"
-ORANGE = "FFB351"
-RED = "FF5B7F"
-PURPLE = "8B7CFF"
+# Refined premium palette: calm navy base, controlled cyan/teal accents,
+# and a restrained warm gold highlight for executive-school appeal.
+PRIMARY = "163D6B"
+DEEP = "06172B"
+DEEP_2 = "0D2A49"
+ACCENT = "35BDF8"
+ACCENT_2 = "B7F2FF"
+WHITE = "F7FBFF"
+MUTED = "C7D9EE"
+GREEN = "2ED3B7"
+ORANGE = "F2B84B"
+RED = "E76868"
+PURPLE = "7D8CFF"
+GOLD = "E8C36A"
+INK = "09223B"
 
 
 def rgb(hex_color: str) -> RGBColor:
@@ -72,54 +76,68 @@ def make_background(seed: int = 0, title_band: bool = False) -> io.BytesIO:
     img = Image.new("RGB", (width, height), pil_rgb(DEEP))
     draw = ImageDraw.Draw(img, "RGBA")
 
-    top = pil_rgb(DEEP)
+    # Executive dark gradient with a subtle royal-blue lift.
+    top = pil_rgb("041226")
+    mid = pil_rgb(DEEP_2)
     bottom = pil_rgb(PRIMARY)
     for y in range(height):
         t = y / (height - 1)
-        r = int(top[0] * (1 - t) + bottom[0] * t)
-        g = int(top[1] * (1 - t) + bottom[1] * t)
-        b = int(top[2] * (1 - t) + bottom[2] * t)
-        draw.line([(0, y), (width, y)], fill=(r, g, b, 255))
+        if t < 0.55:
+            local = t / 0.55
+            a, b = top, mid
+        else:
+            local = (t - 0.55) / 0.45
+            a, b = mid, bottom
+        r = int(a[0] * (1 - local) + b[0] * local)
+        g = int(a[1] * (1 - local) + b[1] * local)
+        bl = int(a[2] * (1 - local) + b[2] * local)
+        draw.line([(0, y), (width, y)], fill=(r, g, bl, 255))
 
     glow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     gdraw = ImageDraw.Draw(glow, "RGBA")
     centers = [
-        (int(width * 0.18), int(height * 0.2), 370, ACCENT),
-        (int(width * 0.78), int(height * 0.25), 430, PRIMARY),
-        (int(width * 0.74), int(height * 0.82), 300, ACCENT_2),
-        (int(width * 0.30), int(height * 0.88), 280, PURPLE),
+        (int(width * 0.13), int(height * 0.18), 440, ACCENT, 42),
+        (int(width * 0.86), int(height * 0.18), 520, GREEN, 32),
+        (int(width * 0.78), int(height * 0.86), 430, GOLD, 24),
+        (int(width * 0.30), int(height * 0.88), 360, PRIMARY, 38),
     ]
-    for i, (x, y, radius, color) in enumerate(centers):
-        offset = int(math.sin(seed + i) * 90)
+    for i, (x, y, radius, color, alpha) in enumerate(centers):
+        offset = int(math.sin(seed * 0.75 + i) * 55)
         gdraw.ellipse(
             (x - radius + offset, y - radius, x + radius + offset, y + radius),
-            fill=(*pil_rgb(color), 58 if i % 2 == 0 else 40),
+            fill=(*pil_rgb(color), alpha),
         )
-    glow = glow.filter(ImageFilter.GaussianBlur(80))
+    glow = glow.filter(ImageFilter.GaussianBlur(92))
     img = Image.alpha_composite(img.convert("RGBA"), glow)
     draw = ImageDraw.Draw(img, "RGBA")
 
-    # Futuristic grid and diagonal light strokes.
-    for x in range(-200, width + 200, 140):
-        draw.line([(x, height), (x + 620, 0)], fill=(73, 200, 255, 24), width=2)
-    for y in range(80, height, 90):
-        draw.line([(0, y), (width, y)], fill=(255, 255, 255, 12), width=1)
-    for x in range(60, width, 120):
-        for y in range(60, height, 120):
-            if (x + y + seed * 37) % 360 < 120:
-                draw.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(118, 227, 255, 50))
+    # Clean premium tech grid: fewer lines, more whitespace, consistent color.
+    for x in range(-260, width + 260, 220):
+        draw.line([(x, height), (x + 720, 0)], fill=(*pil_rgb(ACCENT), 15), width=2)
+    for y in range(120, height, 150):
+        draw.line([(0, y), (width, y)], fill=(255, 255, 255, 8), width=1)
+    for x in range(90, width, 190):
+        for y in range(110, height, 170):
+            if (x * 3 + y + seed * 41) % 520 < 120:
+                draw.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(*pil_rgb(ACCENT_2), 42))
+
+    # Warm executive accent lines.
+    draw.rounded_rectangle((88, 92, 102, 988), radius=7, fill=(*pil_rgb(GOLD), 185))
+    draw.rounded_rectangle((116, 92, 121, 988), radius=3, fill=(*pil_rgb(ACCENT), 125))
+    draw.rounded_rectangle((1668, 122, 1748, 202), radius=28, outline=(*pil_rgb(GOLD), 58), width=2)
+    draw.rounded_rectangle((1730, 180, 1818, 268), radius=32, outline=(*pil_rgb(ACCENT), 52), width=2)
 
     if title_band:
-        draw.rounded_rectangle((90, 96, 1830, 984), radius=44, fill=(255, 255, 255, 18), outline=(118, 227, 255, 65), width=2)
-        draw.rounded_rectangle((132, 136, 1788, 944), radius=34, outline=(255, 255, 255, 34), width=2)
+        draw.rounded_rectangle((114, 112, 1806, 968), radius=54, fill=(255, 255, 255, 20), outline=(*pil_rgb(ACCENT_2), 80), width=2)
+        draw.rounded_rectangle((154, 152, 1766, 928), radius=42, outline=(*pil_rgb(GOLD), 70), width=2)
 
     return image_stream(img.convert("RGBA"))
-
 
 def make_schools_logo(scale: int = 2) -> bytes:
     w, h = 600 * scale, 520 * scale
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img, "RGBA")
+    draw.rounded_rectangle((18 * scale, 18 * scale, (600 - 18) * scale, (520 - 18) * scale), radius=34 * scale, fill=(255, 255, 255, 238), outline=(*pil_rgb(ACCENT_2), 95), width=2 * scale)
     c = pil_rgb(PRIMARY)
     # Stylized K block.
     draw.rounded_rectangle((95 * scale, 35 * scale, 190 * scale, 335 * scale), radius=8 * scale, fill=(*c, 255))
@@ -173,6 +191,7 @@ def make_parents_logo(scale: int = 2) -> bytes:
     w, h = 700 * scale, 760 * scale
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img, "RGBA")
+    draw.rounded_rectangle((18 * scale, 18 * scale, (700 - 18) * scale, (760 - 18) * scale), radius=38 * scale, fill=(255, 255, 255, 238), outline=(*pil_rgb(ACCENT_2), 95), width=2 * scale)
     c = pil_rgb(PRIMARY)
     # Stylized K + pencil.
     draw.rounded_rectangle((86 * scale, 34 * scale, 210 * scale, 525 * scale), radius=10 * scale, fill=(*c, 255))
@@ -257,25 +276,26 @@ def add_text_box(
     return shape
 
 
-def add_glass_panel(slide, x, y, w, h, fill=WHITE, transparency=0.84, line=ACCENT, radius=True):
+def add_glass_panel(slide, x, y, w, h, fill=WHITE, transparency=0.80, line=ACCENT, radius=True):
     shape_type = MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE
     shape = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
     shape.fill.solid()
     shape.fill.fore_color.rgb = rgb(fill)
     shape.fill.transparency = transparency
     shape.line.color.rgb = rgb(line)
-    shape.line.transparency = 0.35
-    shape.line.width = Pt(1.2)
+    shape.line.transparency = 0.48
+    shape.line.width = Pt(1.0)
     return shape
 
 
-def add_label(slide, text, x, y, w, color=ACCENT, fill=PRIMARY):
+def add_label(slide, text, x, y, w, color=ACCENT, fill=DEEP_2):
     shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(0.36))
     shape.fill.solid()
     shape.fill.fore_color.rgb = rgb(fill)
-    shape.fill.transparency = 0.12
+    shape.fill.transparency = 0.04
     shape.line.color.rgb = rgb(color)
-    shape.line.transparency = 0.18
+    shape.line.transparency = 0.24
+    shape.line.width = Pt(0.9)
     tf = shape.text_frame
     tf.clear()
     p = tf.paragraphs[0]
@@ -284,47 +304,64 @@ def add_label(slide, text, x, y, w, color=ACCENT, fill=PRIMARY):
     run = p.add_run()
     run.text = text
     run.font.name = "Arial"
-    run.font.size = Pt(12)
+    run.font.size = Pt(11)
     run.font.bold = True
     run.font.color.rgb = rgb(WHITE)
     return shape
 
 
 def add_footer(slide, prs: Presentation, number: int):
-    add_glass_panel(slide, 0.28, 7.05, 12.78, 0.28, fill=DEEP_2, transparency=0.20, line=ACCENT)
-    slide.shapes.add_picture(io.BytesIO(SCHOOLS_LOGO), Inches(11.95), Inches(6.93), width=Inches(0.55))
-    slide.shapes.add_picture(io.BytesIO(PARENTS_LOGO), Inches(11.32), Inches(6.90), width=Inches(0.52))
+    add_glass_panel(slide, 0.30, 7.03, 12.72, 0.32, fill="071B31", transparency=0.08, line=GOLD)
+    accent = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.52), Inches(7.05), Inches(1.75), Inches(0.035))
+    accent.fill.solid()
+    accent.fill.fore_color.rgb = rgb(GOLD)
+    accent.line.transparency = 1
+    slide.shapes.add_picture(io.BytesIO(SCHOOLS_LOGO), Inches(11.82), Inches(6.88), width=Inches(0.66))
+    slide.shapes.add_picture(io.BytesIO(PARENTS_LOGO), Inches(11.05), Inches(6.85), width=Inches(0.63))
     add_text_box(
         slide,
-        0.48,
-        6.99,
-        5.4,
-        0.25,
-        [("https://kyn.ly     |     https://t.me/kynly_bot", 8, False, MUTED)],
+        0.55,
+        7.06,
+        5.55,
+        0.20,
+        [("kyn.ly     |     t.me/kynly_bot", 8, False, MUTED)],
         align=PP_ALIGN.LEFT,
         margin=0.0,
     )
-    add_text_box(slide, 6.04, 6.98, 1.2, 0.26, [(f"{number:02d}", 9, True, ACCENT)], align=PP_ALIGN.CENTER, margin=0)
+    add_text_box(slide, 6.02, 7.04, 1.25, 0.23, [(f"{number:02d}", 9, True, GOLD)], align=PP_ALIGN.CENTER, margin=0)
 
 
 def add_section_title(slide, title: str, subtitle: str, number: int):
-    add_label(slide, f"منصة كيان لإدارة المدارس  |  شريحة {number:02d}", 9.05, 0.25, 3.55)
-    add_text_box(slide, 7.0, 0.58, 5.75, 0.55, [(title, 24, True, WHITE)], margin=0)
-    add_text_box(slide, 6.42, 1.08, 6.34, 0.48, [(subtitle, 11, False, MUTED)], margin=0)
+    add_label(slide, f"منصة كيان لإدارة المدارس  |  شريحة {number:02d}", 8.98, 0.25, 3.62, color=GOLD)
+    add_glass_panel(slide, 6.18, 0.52, 6.46, 0.98, fill="071B31", transparency=0.42, line=ACCENT_2)
+    marker = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(12.22), Inches(0.68), Inches(0.07), Inches(0.56))
+    marker.fill.solid()
+    marker.fill.fore_color.rgb = rgb(GOLD)
+    marker.line.transparency = 1
+    add_text_box(slide, 6.55, 0.61, 5.48, 0.42, [(title, 24, True, WHITE)], margin=0)
+    add_text_box(slide, 6.55, 1.08, 5.44, 0.28, [(subtitle, 10, False, MUTED)], margin=0)
 
 
 def add_metric_card(slide, x, y, w, h, value, label, accent=ACCENT):
-    add_glass_panel(slide, x, y, w, h, transparency=0.78, line=accent)
-    add_text_box(slide, x + 0.1, y + 0.12, w - 0.2, 0.35, [(value, 20, True, accent)], align=PP_ALIGN.CENTER, margin=0)
-    add_text_box(slide, x + 0.08, y + 0.52, w - 0.16, h - 0.55, [(label, 9, False, WHITE)], align=PP_ALIGN.CENTER, margin=0)
+    add_glass_panel(slide, x, y, w, h, fill="0B2039", transparency=0.18, line=accent)
+    strip = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x + 0.10), Inches(y + 0.09), Inches(w - 0.20), Inches(0.055))
+    strip.fill.solid()
+    strip.fill.fore_color.rgb = rgb(accent)
+    strip.fill.transparency = 0.08
+    strip.line.transparency = 1
+    add_text_box(slide, x + 0.1, y + 0.18, w - 0.2, 0.32, [(value, 19, True, accent)], align=PP_ALIGN.CENTER, margin=0)
+    add_text_box(slide, x + 0.10, y + 0.54, w - 0.20, h - 0.57, [(label, 8, False, MUTED)], align=PP_ALIGN.CENTER, margin=0)
 
 
 def add_bullet_panel(slide, x, y, w, h, title, bullets: Iterable[str], accent=ACCENT, icon=""):
-    add_glass_panel(slide, x, y, w, h, transparency=0.82, line=accent)
-    add_text_box(slide, x + 0.18, y + 0.16, w - 0.36, 0.32, [(f"{icon} {title}".strip(), 15, True, WHITE)], margin=0)
-    lines = [(f"• {b}", 9, False, MUTED) for b in bullets]
-    add_text_box(slide, x + 0.16, y + 0.56, w - 0.32, h - 0.65, lines, margin=0, line_spacing=0.86)
-
+    add_glass_panel(slide, x, y, w, h, fill="0B2039", transparency=0.16, line=accent)
+    marker = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x + w - 0.18), Inches(y + 0.18), Inches(0.05), Inches(0.42))
+    marker.fill.solid()
+    marker.fill.fore_color.rgb = rgb(accent)
+    marker.line.transparency = 1
+    add_text_box(slide, x + 0.18, y + 0.14, w - 0.44, 0.34, [(f"{icon} {title}".strip(), 14, True, WHITE)], margin=0)
+    lines = [(f"• {b}", 8, False, MUTED) for b in bullets]
+    add_text_box(slide, x + 0.18, y + 0.56, w - 0.36, h - 0.65, lines, margin=0, line_spacing=0.84)
 
 def add_mini_dashboard(slide, x, y, w, h, title="لوحة تحكم كيان"):
     add_glass_panel(slide, x, y, w, h, transparency=0.76, line=ACCENT)
